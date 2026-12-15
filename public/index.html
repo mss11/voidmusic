@@ -1,1 +1,522 @@
-index.html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#090610" />
+  <title>VOIDCLOUD</title>
+  <style>
+    :root {
+      --bg: #090610;
+      --surface: #120c1f;
+      --surface-2: #1b122e;
+      --border: rgba(168, 85, 247, 0.22);
+      --text: #f5f0ff;
+      --muted: #9f90c2;
+      --accent: #9333ea;
+      --accent-bright: #c084fc;
+      --glow: rgba(147, 51, 234, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      background: radial-gradient(circle at top, #1d0f38 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100dvh;
+      padding-bottom: 148px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(9, 6, 16, 0.82);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      font-size: 18px;
+      background: linear-gradient(90deg, #e9d5ff, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+    }
+
+    input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+    }
+
+    button {
+      background: linear-gradient(135deg, var(--accent), #6b21a8);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button.ghost {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    main { padding: 14px 16px; max-width: 760px; margin: 0 auto; }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 6px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .card:active { transform: scale(0.99); border-color: var(--accent-bright); }
+
+    .art {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .meta { flex: 1; min-width: 0; }
+    .title { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.18);
+      color: var(--accent-bright);
+      border: 1px solid var(--border);
+    }
+
+    .profile-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .profile-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+
+    .player {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: calc(64px + env(safe-area-inset-bottom));
+      z-index: 30;
+      background: rgba(22, 12, 42, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      box-shadow: 0 10px 30px var(--glow);
+      border-radius: 16px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: rgba(9, 6, 16, 0.94);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav button.active { color: var(--accent-bright); }
+
+    .empty { color: var(--muted); text-align: center; padding: 28px 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div class="brand">VOIDCLOUD</div>
+      <span class="pill" id="statusPill">Готово</span>
+    </div>
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="Поиск треков, плейлистов или профилей..." />
+      <button id="searchBtn">Найти</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="player" id="playerBar">
+    <img class="art" id="playerArt" src="" alt="" style="width:44px;height:44px;" />
+    <div class="meta">
+      <div class="title" id="playerTitle">Трек не выбран</div>
+      <div class="sub" id="playerArtist">Нажмите на любой трек</div>
+    </div>
+    <button id="playPauseBtn">▶</button>
+    <audio id="audioEl"></audio>
+  </div>
+
+  <nav class="nav">
+    <button class="active" data-tab="home" onclick="switchTab('home')"><span>✦</span><span>Рекомендации</span></button>
+    <button data-tab="likes" onclick="switchTab('likes')"><span>♥</span><span>Лайки</span></button>
+    <button data-tab="playlists" onclick="switchTab('playlists')"><span>☰</span><span>Плейлисты</span></button>
+    <button data-tab="profile" onclick="switchTab('profile')"><span>◉</span><span>Профиль</span></button>
+  </nav>
+
+  <script>
+    const state = {
+      tab: 'home',
+      profileUrl: localStorage.getItem('vc_profile_url') || '',
+      user: null,
+      searchResults: null,
+      charts: [],
+      likes: [],
+      playlists: [],
+      viewedUser: null,
+      viewedTracks: []
+    };
+
+    const audio = document.getElementById('audioEl');
+    const app = document.getElementById('app');
+
+    function setStatus(text) {
+      document.getElementById('statusPill').textContent = text;
+    }
+
+    function artwork(item) {
+      const u = item?.artwork_url || item?.user?.avatar_url || '';
+      return u ? u.replace('-large', '-t300x300') : '';
+    }
+
+    async function api(params) {
+      const qs = new URLSearchParams(params).toString();
+      const res = await fetch(`/api/sc?${qs}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function playTrack(track) {
+      if (!track) return;
+      document.getElementById('playerTitle').textContent = track.title || 'Без названия';
+      document.getElementById('playerArtist').textContent = track.user?.username || 'Неизвестный артист';
+      const artUrl = artwork(track);
+      const artEl = document.getElementById('playerArt');
+      if (artUrl) { artEl.src = artUrl; artEl.style.visibility = 'visible'; }
+
+      const transcodings = track.media?.transcodings || [];
+      const chosen = transcodings.find(t => t.format?.protocol === 'progressive') || transcodings[0];
+      if (!chosen?.url) {
+        setStatus('Нет потока');
+        return;
+      }
+
+      try {
+        setStatus('Загрузка потока...');
+        const stream = await api({ action: 'stream', transcoding: chosen.url });
+        if (stream?.url) {
+          audio.src = stream.url;
+          await audio.play();
+          document.getElementById('playPauseBtn').textContent = '❚❚';
+          setStatus('Играет');
+        }
+      } catch (e) {
+        setStatus('Ошибка потока');
+      }
+    }
+
+    document.getElementById('playPauseBtn').onclick = () => {
+      if (!audio.src) return;
+      if (audio.paused) {
+        audio.play();
+        document.getElementById('playPauseBtn').textContent = '❚❚';
+      } else {
+        audio.pause();
+        document.getElementById('playPauseBtn').textContent = '▶';
+      }
+    };
+
+    audio.onplay = () => (document.getElementById('playPauseBtn').textContent = '❚❚');
+    audio.onpause = () => (document.getElementById('playPauseBtn').textContent = '▶');
+
+    async function loadCharts() {
+      setStatus('Загрузка...');
+      try {
+        const data = await api({ action: 'charts' });
+        state.charts = (data.collection || []).map(x => x.track).filter(Boolean);
+        setStatus('Онлайн');
+      } catch {
+        setStatus('Ошибка API');
+      }
+      render();
+    }
+
+    async function loadUserByUrl(rawUrl, isOwn = true) {
+      let clean = rawUrl.trim();
+      if (!clean) return;
+      if (!clean.startsWith('http')) clean = `https://soundcloud.com/${clean.replace(/^@/, '')}`;
+
+      setStatus('Поиск профиля...');
+      const resolved = await api({ action: 'resolve', url: clean });
+      if (!resolved?.id) throw new Error('Профиль не найден');
+
+      const [likesRes, plRes, tracksRes] = await Promise.all([
+        api({ action: 'likes', userId: resolved.id }),
+        api({ action: 'playlists', userId: resolved.id }),
+        api({ action: 'user_tracks', userId: resolved.id })
+      ]);
+
+      const likes = (likesRes.collection || []).map(x => x.track || x).filter(t => t?.title);
+      const playlists = plRes.collection || [];
+      const tracks = tracksRes.collection || [];
+
+      if (isOwn) {
+        state.profileUrl = clean;
+        localStorage.setItem('vc_profile_url', clean);
+        state.user = resolved;
+        state.likes = likes;
+        state.playlists = playlists;
+      } else {
+        state.viewedUser = resolved;
+        state.viewedTracks = tracks;
+      }
+      setStatus('Готово');
+      render();
+    }
+
+    async function openOtherProfile(profileUrl) {
+      try {
+        await loadUserByUrl(profileUrl, false);
+        state.viewedUser._mode = 'other';
+        render();
+      } catch {
+        setStatus('Не удалось открыть');
+      }
+    }
+
+    document.getElementById('searchBtn').onclick = async () => {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) { state.searchResults = null; render(); return; }
+      setStatus('Поиск...');
+      try {
+        const res = await api({ action: 'search', q });
+        state.searchResults = { q, items: res.collection || [] };
+        setStatus('Найдено');
+      } catch {
+        setStatus('Ошибка поиска');
+      }
+      render();
+    };
+
+    document.getElementById('searchInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('searchBtn').click();
+    });
+
+    function switchTab(tab) {
+      state.tab = tab;
+      state.searchResults = null;
+      document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'home' && !state.charts.length) loadCharts();
+      if ((tab === 'likes' || tab === 'playlists') && !state.user && state.profileUrl) {
+        loadUserByUrl(state.profileUrl, true).catch(() => render());
+      }
+      render();
+    }
+
+    function trackRow(t) {
+      const img = artwork(t);
+      return `
+        <div class="card" onclick='playTrack(${JSON.stringify(t).replace(/'/g, "&#39;")})'>
+          ${img ? `<img class="art" src="${img}" alt="" />` : `<div class="art"></div>`}
+          <div class="meta">
+            <div class="title">${t.title || 'Трек'}</div>
+            <div class="sub">${t.user?.username || ''}</div>
+          </div>
+          <span class="pill">▶</span>
+        </div>`;
+    }
+
+    function render() {
+      if (state.searchResults) {
+        const { q, items } = state.searchResults;
+        app.innerHTML = `
+          <div class="section-title">
+            <span>Результаты: «${q}»</span>
+            <button class="ghost" onclick="state.searchResults=null;render()">Закрыть</button>
+          </div>
+          ${items.length ? items.map(item => {
+            if (item.kind === 'user') {
+              const av = artwork(item);
+              return `
+                <div class="card" onclick="openOtherProfile('${item.permalink_url}')">
+                  ${av ? `<img class="avatar" src="${av}" alt="" />` : `<div class="avatar"></div>`}
+                  <div class="meta">
+                    <div class="title">${item.username}</div>
+                    <div class="sub">Профиль · ${item.followers_count || 0} подписчиков</div>
+                  </div>
+                  <span class="pill">Открыть</span>
+                </div>`;
+            }
+            if (item.title) return trackRow(item);
+            return '';
+          }).join('') : '<div class="empty">Ничего не найдено</div>'}`;
+        return;
+      }
+
+      if (state.viewedUser && state.viewedUser._mode === 'other') {
+        const u = state.viewedUser;
+        app.innerHTML = `
+          <div class="section-title">
+            <span>Профиль пользователя</span>
+            <button class="ghost" onclick="state.viewedUser=null;render()">Назад</button>
+          </div>
+          <div class="profile-box">
+            <div class="profile-head">
+              ${u.avatar_url ? `<img class="avatar" src="${u.avatar_url.replace('-large', '-t300x300')}" alt="" />` : `<div class="avatar"></div>`}
+              <div class="meta">
+                <div class="title">${u.username}</div>
+                <div class="sub">@${u.permalink} · ${u.followers_count || 0} подписчиков</div>
+              </div>
+            </div>
+            <div class="sub">${u.description || 'Описание отсутствует'}</div>
+          </div>
+          <div class="section-title"><span>Треки (${state.viewedTracks.length})</span></div>
+          ${state.viewedTracks.length ? state.viewedTracks.map(trackRow).join('') : '<div class="empty">Публичных треков нет</div>'}`;
+        return;
+      }
+
+      if (state.tab === 'home') {
+        app.innerHTML = `
+          <div class="section-title">
+            <span>Рекомендации и тренды</span>
+            <button class="ghost" onclick="loadCharts()">Обновить</button>
+          </div>
+          ${state.charts.length ? state.charts.map(trackRow).join('') : '<div class="empty">Загрузка рекомендаций...</div>'}`;
+      } else if (state.tab === 'likes') {
+        app.innerHTML = `
+          <div class="section-title"><span>Лайки (${state.likes.length})</span></div>
+          ${state.likes.length ? state.likes.map(trackRow).join('') : '<div class="empty">Укажите свой профиль во вкладке «Профиль», чтобы загрузить лайки</div>'}`;
+      } else if (state.tab === 'playlists') {
+        app.innerHTML = `
+          <div class="section-title"><span>Плейлисты (${state.playlists.length})</span></div>
+          ${state.playlists.length ? state.playlists.map(p => {
+            const img = artwork(p);
+            return `
+              <div class="card" onclick='playTrack(${JSON.stringify((p.tracks && p.tracks[0]) || {}).replace(/'/g, "&#39;")})'>
+                ${img ? `<img class="art" src="${img}" alt="" />` : `<div class="art"></div>`}
+                <div class="meta">
+                  <div class="title">${p.title || 'Плейлист'}</div>
+                  <div class="sub">${p.user?.username || ''} · ${p.track_count || 0} треков</div>
+                </div>
+                <span class="pill">Плейлист</span>
+              </div>`;
+          }).join('') : '<div class="empty">Укажите свой профиль во вкладке «Профиль», чтобы загрузить плейлисты</div>'}`;
+      } else if (state.tab === 'profile') {
+        const u = state.user;
+        app.innerHTML = `
+          <div class="section-title"><span>Мой профиль</span></div>
+          <div class="profile-box">
+            <div class="sub" style="margin-bottom:8px;">Введите ссылку на ваш профиль SoundCloud или ник:</div>
+            <div class="search-box">
+              <input id="myProfileInput" type="text" value="${state.profileUrl}" placeholder="https://soundcloud.com/ваш_ник или ник" />
+              <button onclick="saveMyProfile()">Сохранить</button>
+            </div>
+          </div>
+          ${u ? `
+            <div class="profile-box">
+              <div class="profile-head">
+                ${u.avatar_url ? `<img class="avatar" src="${u.avatar_url.replace('-large', '-t300x300')}" alt="" />` : `<div class="avatar"></div>`}
+                <div class="meta">
+                  <div class="title">${u.username}</div>
+                  <div class="sub">@${u.permalink} · ${u.followers_count || 0} подписчиков</div>
+                </div>
+              </div>
+              <div class="sub">Лайков: ${state.likes.length} · Плейлистов: ${state.playlists.length}</div>
+            </div>` : '<div class="empty">Профиль ещё не загружен</div>'}`;
+      }
+    }
+
+    async function saveMyProfile() {
+      const val = document.getElementById('myProfileInput')?.value || '';
+      try {
+        await loadUserByUrl(val, true);
+      } catch {
+        setStatus('Профиль не найден');
+      }
+    }
+
+    loadCharts();
+  </script>
+</body>
+</html>
+
